@@ -1,12 +1,14 @@
-# 给嫣然的一封圣诞来信
+# 给然姐的一封圣诞来信
 
 > 奶油手账 · 圣诞来信  
 > 一封可以拆开、慢慢读、还能亲手点亮的圣诞祝福。
 
+**在线打开**：<https://bigtree1291.github.io/christmas-for-ranjie/>
+
 ![桌面端预览](docs/preview-desktop.webp)
 
 <p>
-  <img src="docs/preview-mobile.webp" width="270" alt="手机端：给嫣然的圣诞信封" />
+  <img src="docs/preview-mobile.webp" width="270" alt="手机端：给然姐的圣诞信封" />
   <img src="docs/preview-letter.webp" width="270" alt="手机端：信纸正文" />
   <img src="docs/preview-tree.webp" width="270" alt="手机端：点亮后的圣诞树" />
 </p>
@@ -14,7 +16,7 @@
 ## 这封信里有什么
 
 - **一封会拆开的信**：点一下桌上的奶油色信封，火漆印章淡去，封口翻开，信纸从里面升起来。
-- **一封认真写的长信**：从「圣诞快乐呀」开始，把平安、健康、快乐这些最重要的话，慢慢说给嫣然听。
+- **一封认真写的长信**：从「圣诞快乐呀」开始，把平安、健康、快乐这些最重要的话，慢慢说给然姐听。
 - **一棵会发光的圣诞树**：树上藏着七个愿望，每点亮一颗小圆球，就听见一个愿望。七颗灯全亮时，星星会发光，彩纸会落下，并出现最后的祝福。
 - **可以重来**：点完七颗灯后，可以按「再点亮一次」重新收藏七个愿望。
 
@@ -69,17 +71,12 @@ python -m http.server 4173
 - **图形**：信封、邮票、邮戳、冬青、圣诞树、礼物盒和星星均为本项目手工编写的 SVG / CSS，没有使用第三方插画；纸张颗粒由 `tools/prepare_art.py` 生成。
 - **检查结果**：以 Chrome 无头模式在 320 / 360 / 375 / 390 / 430 / 768 / 1024 / 1280 / 1440 / 1920 宽度下检查过布局；用 axe-core 4.14.1 检查初始状态与点亮全部圣诞球后的状态，WCAG A/AA 与 best-practice 规则均无违规。
 
-## 隐私与发布
+## 公开地址
 
-这个仓库目前是 **GitHub 私有仓库**，网页还没有公开部署。页面本身也带有 `noindex, nofollow`，不会主动让搜索引擎收录。
+网页已通过 **GitHub Pages** 发布：<https://bigtree1291.github.io/christmas-for-ranjie/>
 
-等文案、署名和权限都确认好，再选择发布方式：
-
-- 免费公开：仓库改为 public，在 GitHub 仓库的 **Settings → Pages → Deploy from a branch** 选择 `main` 根目录，即可得到可分享的手机链接。
-- 保留私有仓库：通过 Netlify / Cloudflare Pages 等支持私有仓库的托管服务连接，或让网页只作为本地礼物打开。
-
-发布前可以先确认要公开的内容边界——尤其是名字、署名和是否添加照片。
+仓库已设为 public，`main` 分支根目录会自动构建 Pages。页面本身保留了 `noindex, nofollow`，不会主动让搜索引擎收录；但任何拿到链接的人都可以访问，分享时请留意。
 
 ---
 
-**仓库**：[BIGTREE1291/christmas-for-yanran](https://github.com/BIGTREE1291/christmas-for-yanran) · **2026 年冬**
+**仓库**：[BIGTREE1291/christmas-for-ranjie](https://github.com/BIGTREE1291/christmas-for-ranjie) · **2026 年冬**

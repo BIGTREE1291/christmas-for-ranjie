@@ -18,7 +18,7 @@ The network is only needed when rebuilding fonts (not when viewing the site).
 
 from __future__ import annotations
 
-import html
+import hashlib
 import re
 import shutil
 import string
@@ -96,7 +96,10 @@ def google_font_css(family: str, text: str) -> tuple[str, str]:
     """Return (css, cache-key). Keeps a cached copy to allow offline rebuilds."""
     query = urllib.parse.urlencode({"family": family, "text": text, "display": "swap"})
     url = f"https://fonts.googleapis.com/css2?{query}"
-    key = "google-" + re.sub(r"[^a-z0-9]+", "-", family.lower()).strip("-") + ".css"
+    # The cache key includes the requested text, so edits to the copy never
+    # reuse a stale subset.
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
+    key = "google-" + re.sub(r"[^a-z0-9]+", "-", family.lower()).strip("-") + f"-{digest}.css"
     return fetch(url, cache_name=key), key
 
 
@@ -112,7 +115,8 @@ def local_faces_from_google(css: str, *, family: str, slug: str) -> list[str]:
         weight = (re.search(r"font-weight:\s*([^;]+);", block) or [None, "400"])[1].strip()
         style = (re.search(r"font-style:\s*([^;]+);", block) or [None, "normal"])[1].strip()
         suffix = f"{slug}-{weight}-{style}.woff2"
-        data = fetch(url_match.group(1), binary=True, cache_name=suffix)
+        digest = hashlib.sha256(url_match.group(1).encode("utf-8")).hexdigest()[:12]
+        data = fetch(url_match.group(1), binary=True, cache_name=f"google-font-{digest}.woff2")
         (FONT_DIR / suffix).write_bytes(data)
         # Recreate a compact, local face. Ma Shan Zheng has only one; the Latin
         # families have a normal and italic cut.
@@ -192,6 +196,10 @@ def prepare_lxgw(text: str) -> list[str]:
         out_faces.append(f"@font-face {{{cleaned}\n}}\n")
 
     shutil.copyfile(package / "OFL.txt", FONT_DIR / "OFL-LXGWWenKai.txt")
+    # Drop slices that became unnecessary after a copy edit.
+    for old_slice in FONT_DIR.glob("lxgwwenkaiscreen-subset-*.woff2"):
+        if old_slice.name not in needed:
+            old_slice.unlink()
     print(f"  LXGW WenKai: {len(needed)} slices cover {len(wanted)} requested characters")
     if missing:
         print(f"  not in font (browser fallback will handle): {', '.join(missing[:18])}")
@@ -239,6 +247,7 @@ def main() -> None:
     (FONT_DIR / "fonts.css").write_text(
         header + "\n".join(lxgw_faces + msz_faces + corm_faces + caveat_faces),
         encoding="utf-8",
+        newline="\n",
     )
     print("  wrote assets/fonts/fonts.css")
     print("Done.")
