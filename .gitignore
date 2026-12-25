@@ -1,0 +1,14 @@
+# Local preview / test helpers (Playwright, screenshots, etc.)
+.tools/
+node_modules/
+
+# Python caches from asset tools
+__pycache__/
+*.py[cod]
+
+# Editors & operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
