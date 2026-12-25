@@ -2251,6 +2251,14 @@ svg {
   }
 }
 
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  :root {
+    --font-script: var(--font-body);
+    --font-latin: "Cormorant Garamond", var(--font-body);
+    --font-hand: var(--font-latin);
+  }
+}
+
 @media (max-width: 700px) {
   .hero {
     padding-top: max(20px, env(safe-area-inset-top));
